@@ -104,7 +104,11 @@ En el repositorio de GitHub hay que configurar Pages con origen «GitHub Actions
   historial del portafolio.
 - El plan de implementación vive en `en-el-camino-plan-implementacion-v2.md` y el trabajo por tareas
   en `odd/tasks/blog-editorial.md`.
-- Pendiente de decisión del autor: desplegar ambos repositorios y retirar del portafolio las
-  redirecciones cuando el sitio nuevo esté publicado y verificado.
+- Publicado en <https://dcaceresc.github.io/en-el-camino/> desde la rama `main` mediante GitHub
+  Actions, con Pages configurado con origen «GitHub Actions». Verificado en vivo: portada, archivo,
+  categorías, página de categoría, ensayo, RSS, portada de ensayo y 404 responden 200, y el canonical
+  del ensayo apunta a su URL bajo la ruta base.
+- El portafolio retiró el blog y conserva redirecciones estáticas en las antiguas URLs, que ya
+  conducen a este sitio.
 - Fuera del alcance inicial: búsqueda local, series de ensayos, bibliografía estructurada,
   suscripción por correo, dominio propio y recopilación en libro.
