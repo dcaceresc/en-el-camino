@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EssayCard from '../components/EssayCard.astro';
+import { getEssays, essayUrl, categoryUrl } from '../lib/essays';
+import { SITE, ROUTES, assetUrl, withBase } from '../lib/site';
+import { categoriesOf, formatDateES, formatISODate, slugify } from '../lib/editorial';
+
+const essays = await getEssays();
+const [featured, ...rest] = essays;
+const latest = rest.slice(0, 4);
+---
+
+<BaseLayout title={SITE.tagline} description={SITE.description} path={ROUTES.home}>
+  <div class="wrap">
+    <section class="hero">
+      <p class="hero__kicker">Publicación editorial</p>
+      <h1 class="hero__title">{SITE.name}</h1>
+      <p class="hero__lead">
+        Un espacio de exploración intelectual donde la filosofía, la historia, la cultura, la
+        tecnología y la creación convergen. No pretende ofrecer un mapa definitivo, sino compartir
+        preguntas, ideas, experiencias y descubrimientos de una búsqueda permanente.
+      </p>
+    </section>
+
+    {featured ? (
+      <section class="featured" aria-labelledby="destacado">
+        <h2 class="section-heading" id="destacado">Ensayo destacado</h2>
+        {featured.data.heroImage && (
+          <figure class="featured__image">
+            <img
+              src={assetUrl(featured.data.heroImage)}
+              alt={featured.data.heroImageAlt ?? `Portada del ensayo «${featured.data.title}»`}
+              width="1536"
+              height="1024"
+              decoding="async"
+            />
+          </figure>
+        )}
+        <p class="essay-card__meta">
+          <time datetime={formatISODate(featured.data.pubDate)}>{formatDateES(featured.data.pubDate)}</time>
+          {categoriesOf(featured).map((category) => (
+            <a href={categoryUrl(slugify(category))}>{category}</a>
+          ))}
+        </p>
+        <h3 class="featured__title">
+          <a href={essayUrl(featured.id)}>{featured.data.title}</a>
+        </h3>
+        <p class="essay-card__summary">{featured.data.description}</p>
+        <p><a class="essay-card__more" href={essayUrl(featured.id)}>Leer el ensayo</a></p>
+      </section>
+    ) : (
+      <section class="featured">
+        <p class="essay-card__summary">
+          Todavía no hay ensayos publicados. El primer texto aparecerá aquí cuando esté listo.
+        </p>
+      </section>
+    )}
+
+    {latest.length > 0 && (
+      <section aria-labelledby="ultimos">
+        <h2 class="section-heading" id="ultimos">Últimas publicaciones</h2>
+        <ul class="essay-list">
+          {latest.map((essay) => (
+            <li><EssayCard essay={essay} headingLevel="h3" /></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="ornament" role="presentation"><span>{SITE.tagline}</span></div>
+
+    <nav class="context-nav" aria-label="Secciones">
+      <a href={withBase(ROUTES.essays)}>Todos los ensayos</a>
+      <a href={withBase(ROUTES.categories)}>Categorías</a>
+      <a href={withBase(ROUTES.about)}>Sobre el proyecto</a>
+    </nav>
+  </div>
+</BaseLayout>

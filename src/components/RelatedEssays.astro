@@ -1,0 +1,33 @@
+---
+import type { Essay } from '../lib/essays';
+import { essayUrl } from '../lib/essays';
+import { relatedEssays, formatDateES, formatISODate } from '../lib/editorial';
+
+interface Props {
+  essay: Essay;
+  essays: Essay[];
+  limit?: number;
+}
+
+const { essay, essays, limit = 3 } = Astro.props;
+const related = relatedEssays(essay, essays, limit);
+---
+
+{related.length > 0 && (
+  <aside class="related" aria-labelledby="relacionados">
+    <h2 class="section-heading" id="relacionados">Otras lecturas</h2>
+    <ul class="essay-list">
+      {related.map((other) => (
+        <li>
+          <p class="essay-card__meta">
+            <time datetime={formatISODate(other.data.pubDate)}>{formatDateES(other.data.pubDate)}</time>
+          </p>
+          <h3 class="essay-card__title">
+            <a href={essayUrl(other.id)}>{other.data.title}</a>
+          </h3>
+          <p class="essay-card__summary">{other.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}

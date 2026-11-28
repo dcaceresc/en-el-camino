@@ -1,0 +1,79 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import RelatedEssays from '../components/RelatedEssays.astro';
+import type { Essay } from '../lib/essays';
+import { categoryUrl } from '../lib/essays';
+import { ROUTES, assetUrl, withBase } from '../lib/site';
+import {
+  categoriesOf,
+  formatDateES,
+  formatISODate,
+  slugify,
+} from '../lib/editorial';
+
+interface Props {
+  essay: Essay;
+  essays: Essay[];
+}
+
+const { essay, essays } = Astro.props;
+const { data } = essay;
+const path = ROUTES.essay(essay.id);
+const categories = categoriesOf(essay);
+const heroAlt = data.heroImageAlt ?? `Portada del ensayo «${data.title}»`;
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  path={path}
+  type="article"
+  publishedTime={data.pubDate.toISOString()}
+  modifiedTime={data.updatedDate?.toISOString()}
+  image={data.heroImage ? assetUrl(data.heroImage) : undefined}
+>
+  <article class="essay">
+    <div class="wrap">
+      <header class="essay-header">
+        <p class="essay-meta">
+          <time datetime={formatISODate(data.pubDate)}>{formatDateES(data.pubDate)}</time>
+          {categories.map((category) => (
+            <a href={categoryUrl(slugify(category))}>{category}</a>
+          ))}
+          {data.updatedDate && (
+            <span>Actualizado el {formatDateES(data.updatedDate)}</span>
+          )}
+        </p>
+        <h1 class="essay-title">{data.title}</h1>
+        <p class="essay-description">{data.description}</p>
+        {data.tags.length > 0 && (
+          <ul class="tags" aria-label="Etiquetas">
+            {data.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        )}
+        {data.heroImage && (
+          <figure class="essay-hero">
+            <img
+              src={assetUrl(data.heroImage)}
+              alt={heroAlt}
+              width="1536"
+              height="1024"
+              decoding="async"
+            />
+          </figure>
+        )}
+      </header>
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <RelatedEssays essay={essay} essays={essays} />
+
+      <nav class="context-nav" aria-label="Navegación del ensayo">
+        <a href={withBase(ROUTES.essays)}>← Todos los ensayos</a>
+        <a href={withBase(ROUTES.categories)}>Categorías</a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>

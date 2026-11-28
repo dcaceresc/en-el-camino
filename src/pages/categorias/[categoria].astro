@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EssayCard from '../../components/EssayCard.astro';
+import { getCategories, type Essay } from '../../lib/essays';
+import type { CategoryEntry } from '../../lib/editorial';
+import { ROUTES, withBase } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const categories = await getCategories();
+  return categories.map((category) => ({
+    params: { categoria: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props as { category: CategoryEntry<Essay> };
+const path = ROUTES.category(category.slug);
+---
+
+<BaseLayout
+  title={category.name}
+  description={`Ensayos de ${category.name} publicados en En el camino.`}
+  path={path}
+>
+  <div class="wrap">
+    <p class="hero__kicker">Categoría</p>
+    <h1 class="page-title">{category.name}</h1>
+    <p class="page-intro">
+      {category.essays.length}
+      {category.essays.length === 1 ? ' ensayo' : ' ensayos'} en esta categoría.
+    </p>
+
+    <ul class="essay-list">
+      {category.essays.map((essay) => (
+        <li><EssayCard essay={essay} /></li>
+      ))}
+    </ul>
+
+    <nav class="context-nav" aria-label="Navegación de la categoría">
+      <a href={withBase(ROUTES.categories)}>← Todas las categorías</a>
+      <a href={withBase(ROUTES.essays)}>Todos los ensayos</a>
+    </nav>
+  </div>
+</BaseLayout>

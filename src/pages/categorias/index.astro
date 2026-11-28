@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCategories, categoryUrl } from '../../lib/essays';
+import { ROUTES, withBase } from '../../lib/site';
+
+const categories = await getCategories();
+---
+
+<BaseLayout
+  title="Categorías"
+  description="Índice de categorías de los ensayos publicados en En el camino."
+  path={ROUTES.categories}
+>
+  <div class="wrap">
+    <h1 class="page-title">Categorías</h1>
+    <p class="page-intro">
+      El índice se construye a partir de los metadatos de cada ensayo: una categoría nueva aparece
+      aquí sola, sin cambiar plantillas ni rutas existentes. Un ensayo puede pertenecer a su
+      categoría principal y a otras adicionales.
+    </p>
+
+    <ul class="category-list">
+      {categories.map((category) => (
+        <li>
+          <a href={categoryUrl(category.slug)}>{category.name}</a>
+          <span class="count">
+            {category.essays.length}
+            {category.essays.length === 1 ? ' ensayo' : ' ensayos'}
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <nav class="context-nav" aria-label="Navegación de categorías">
+      <a href={withBase(ROUTES.essays)}>Todos los ensayos</a>
+      <a href={withBase(ROUTES.home)}>Inicio</a>
+    </nav>
+  </div>
+</BaseLayout>

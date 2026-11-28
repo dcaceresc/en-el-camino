@@ -1,0 +1,18 @@
+---
+import { render } from 'astro:content';
+import EssayLayout from '../../layouts/EssayLayout.astro';
+import { getEssays, type Essay } from '../../lib/essays';
+
+export async function getStaticPaths() {
+  const essays = await getEssays();
+  return essays.map((essay) => ({ params: { slug: essay.id }, props: { essay } }));
+}
+
+const { essay } = Astro.props as { essay: Essay };
+const essays = await getEssays();
+const { Content } = await render(essay);
+---
+
+<EssayLayout essay={essay} essays={essays}>
+  <Content />
+</EssayLayout>

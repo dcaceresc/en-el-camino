@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EssayCard from '../../components/EssayCard.astro';
+import { getEssays } from '../../lib/essays';
+import { ROUTES, withBase } from '../../lib/site';
+
+const essays = await getEssays();
+---
+
+<BaseLayout
+  title="Ensayos"
+  description="Archivo completo de ensayos publicados en En el camino."
+  path={ROUTES.essays}
+>
+  <div class="wrap">
+    <h1 class="page-title">Ensayos</h1>
+    <p class="page-intro">
+      {essays.length} {essays.length === 1 ? 'texto publicado' : 'textos publicados'}. Ensayos,
+      artículos técnicos y reflexiones, del más reciente al más antiguo.
+    </p>
+
+    <ul class="essay-list">
+      {essays.map((essay) => (
+        <li><EssayCard essay={essay} showHero /></li>
+      ))}
+    </ul>
+
+    <nav class="context-nav" aria-label="Navegación del archivo">
+      <a href={withBase(ROUTES.home)}>← Inicio</a>
+      <a href={withBase(ROUTES.categories)}>Categorías</a>
+    </nav>
+  </div>
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import type { Essay } from '../lib/essays';
+import { essayUrl, categoryUrl } from '../lib/essays';
+import { assetUrl } from '../lib/site';
+import { categoriesOf, formatDateES, formatISODate, slugify } from '../lib/editorial';
+
+interface Props {
+  essay: Essay;
+  showHero?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { essay, showHero = false, headingLevel = 'h2' } = Astro.props;
+const { data } = essay;
+const categories = categoriesOf(essay);
+const heroAlt = data.heroImageAlt ?? `Portada del ensayo «${data.title}»`;
+const Heading = headingLevel;
+---
+
+<article class="essay-card">
+  {showHero && data.heroImage && (
+    <figure class="essay-card__hero">
+      <img
+        src={assetUrl(data.heroImage)}
+        alt={heroAlt}
+        width="1536"
+        height="1024"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  )}
+
+  <p class="essay-card__meta">
+    <time datetime={formatISODate(data.pubDate)}>{formatDateES(data.pubDate)}</time>
+    {categories.map((category) => (
+      <a href={categoryUrl(slugify(category))}>{category}</a>
+    ))}
+  </p>
+
+  <Heading class="essay-card__title">
+    <a href={essayUrl(essay.id)}>{data.title}</a>
+  </Heading>
+
+  <p class="essay-card__summary">{data.description}</p>
+
+  {data.tags.length > 0 && (
+    <ul class="tags" aria-label="Etiquetas">
+      {data.tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  )}
+
+  <p>
+    <a class="essay-card__more" href={essayUrl(essay.id)}>Leer el ensayo</a>
+  </p>
+</article>

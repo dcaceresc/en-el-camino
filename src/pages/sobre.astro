@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, ROUTES, withBase } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<BaseLayout
+  title="Sobre el proyecto"
+  description="Propósito de En el camino, criterio editorial y relación con el portafolio profesional."
+  path={ROUTES.about}
+>
+  <div class="wrap">
+    <h1 class="page-title">Sobre el proyecto</h1>
+
+    <div class="prose">
+      <p>
+        <strong>{SITE.name}</strong> es una publicación editorial personal abierta a la filosofía, la
+        historia, la mitología, la cultura, la tecnología, el desarrollo de software y otros ámbitos
+        de interés. No se limita a una disciplina ni exige que cada texto tenga un enfoque
+        filosófico: su identidad nace de una perspectiva, de la curiosidad y de la exploración del
+        mundo contemporáneo.
+      </p>
+
+      <p>
+        Es un espacio de exploración intelectual donde la filosofía, la historia, la cultura, la
+        tecnología y la creación convergen. No pretende ofrecer un mapa definitivo, sino compartir
+        preguntas, ideas, experiencias y descubrimientos de una búsqueda permanente.
+      </p>
+
+      <blockquote>
+        <p>{SITE.tagline}</p>
+        <cite>Lema del proyecto</cite>
+      </blockquote>
+
+      <h2>Criterio editorial</h2>
+
+      <p>
+        Se publican ensayos, artículos técnicos, tutoriales, opiniones y experiencias personales.
+        Cada texto conserva su categoría principal, categorías adicionales opcionales y varias
+        etiquetas. La clasificación es orientativa y puede cambiar; las rutas publicadas, no.
+      </p>
+
+      <p>
+        Los textos técnicos mantienen el mismo diseño editorial que los ensayos: bloques de código
+        con resaltado, tablas, diagramas y enlaces a repositorios.
+      </p>
+
+      <h2>Independencia del portafolio</h2>
+
+      <p>
+        Este sitio es independiente del{' '}
+        <a href={SITE.portfolio} rel="me">{SITE.portfolioLabel.toLowerCase()}</a>, donde se
+        presentan proyectos y experiencia profesional. Ambos se enlazan, pero tienen diseños,
+        repositorios y despliegues separados: lo que se publica aquí no exige desplegar el
+        portafolio, ni al contrario.
+      </p>
+
+      <h2>Autor</h2>
+
+      <p>
+        {SITE.author}. Escribe sobre lo que estudia, lo que construye y lo que todavía no comprende
+        del todo.
+      </p>
+
+      <p>
+        Este sitio no usa analítica ni cookies de seguimiento. Si quieres seguir las publicaciones,
+        suscríbete por <a href={withBase(ROUTES.rss)}>RSS</a>.
+      </p>
+    </div>
+
+    <nav class="context-nav" aria-label="Navegación de la página">
+      <a href={withBase(ROUTES.essays)}>Ensayos</a>
+      <a href={withBase(ROUTES.home)}>Inicio</a>
+    </nav>
+
+    <p class="essay-card__meta">© {year} {SITE.author}</p>
+  </div>
+</BaseLayout>

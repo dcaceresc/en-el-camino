@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES, withBase } from '../lib/site';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La página solicitada no existe en En el camino."
+  path="/404.html"
+  noindex
+>
+  <div class="wrap">
+    <p class="hero__kicker">Error 404</p>
+    <h1 class="page-title">Esta página no está en el camino</h1>
+    <p class="page-intro">
+      El enlace que seguiste no conduce a ningún texto publicado. Quizá el ensayo cambió de sitio o
+      el título se escribió de otra forma.
+    </p>
+
+    <div class="ornament" role="presentation"><span>En el camino</span></div>
+
+    <nav class="context-nav" aria-label="Navegación de recuperación">
+      <a href={withBase(ROUTES.home)}>Inicio</a>
+      <a href={withBase(ROUTES.essays)}>Todos los ensayos</a>
+      <a href={withBase(ROUTES.categories)}>Categorías</a>
+      <a href={withBase(ROUTES.about)}>Sobre el proyecto</a>
+    </nav>
+  </div>
+</BaseLayout>

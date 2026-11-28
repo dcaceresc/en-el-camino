@@ -1,0 +1,77 @@
+---
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/lora';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, absoluteUrl, withBase, ROUTES } from '../lib/site';
+
+interface Props {
+  /** Título propio de la página; se compone con el nombre del sitio. */
+  title: string;
+  description?: string;
+  /** Ruta interna canónica, por ejemplo `/ensayos/`. */
+  path: string;
+  /** `article` en la lectura de un ensayo. */
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  path,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  image,
+  noindex = false,
+} = Astro.props;
+
+const pageTitle = path === ROUTES.home ? `${SITE.name} · ${SITE.tagline}` : `${title} · ${SITE.name}`;
+const canonical = absoluteUrl(path);
+const socialImage = image ? new URL(image, canonical).href : absoluteUrl('/favicon.svg');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — RSS`} href={withBase(ROUTES.rss)} />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#F2EDE3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:locale" content="es_ES" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+  </head>
+  <body>
+    <div class="shell">
+      <a class="skip-link" href="#contenido">Saltar al contenido</a>
+      <Header />
+      <main id="contenido" tabindex="-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>
